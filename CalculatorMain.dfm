@@ -1,9 +1,9 @@
 object CalculatorForm: TCalculatorForm
   Left = 0
   Top = 0
-  Caption = 'Calculator'
-  ClientHeight = 430
-  ClientWidth = 320
+  Caption = 'Engineering Calculator'
+  ClientHeight = 690
+  ClientWidth = 520
   Color = clBlack
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWhite
@@ -17,7 +17,7 @@ object CalculatorForm: TCalculatorForm
   object pnlDisplay: TPanel
     Left = 0
     Top = 0
-    Width = 320
+    Width = 520
     Height = 100
     Align = alTop
     BevelOuter = bvNone
@@ -26,7 +26,7 @@ object CalculatorForm: TCalculatorForm
     object edtDisplay: TSevenSegmentDisplay
       Left = 12
       Top = 20
-      Width = 296
+      Width = 496
       Height = 62
       Color = $00C9D9C7
       ParentColor = False
