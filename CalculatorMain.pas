@@ -11,30 +11,30 @@ type
   TCalculatorForm = class(TForm)
     pnlDisplay: TPanel;
     edtDisplay: TEdit;
-    btnPercent: TButton;
-    btnCE: TButton;
-    btnClear: TButton;
-    btnBackspace: TButton;
-    btnReciprocal: TButton;
-    btnSquare: TButton;
-    btnSqrt: TButton;
-    btnDivide: TButton;
-    btn7: TButton;
-    btn8: TButton;
-    btn9: TButton;
-    btnMultiply: TButton;
-    btn4: TButton;
-    btn5: TButton;
-    btn6: TButton;
-    btnSubtract: TButton;
-    btn1: TButton;
-    btn2: TButton;
-    btn3: TButton;
-    btnAdd: TButton;
-    btnSign: TButton;
-    btn0: TButton;
-    btnDecimal: TButton;
-    btnEquals: TButton;
+    btnPercent: TPanel;
+    btnCE: TPanel;
+    btnClear: TPanel;
+    btnBackspace: TPanel;
+    btnReciprocal: TPanel;
+    btnSquare: TPanel;
+    btnSqrt: TPanel;
+    btnDivide: TPanel;
+    btn7: TPanel;
+    btn8: TPanel;
+    btn9: TPanel;
+    btnMultiply: TPanel;
+    btn4: TPanel;
+    btn5: TPanel;
+    btn6: TPanel;
+    btnSubtract: TPanel;
+    btn1: TPanel;
+    btn2: TPanel;
+    btn3: TPanel;
+    btnAdd: TPanel;
+    btnSign: TPanel;
+    btn0: TPanel;
+    btnDecimal: TPanel;
+    btnEquals: TPanel;
     procedure FormCreate(Sender: TObject);
     procedure DigitClick(Sender: TObject);
     procedure OperatorClick(Sender: TObject);
@@ -110,7 +110,7 @@ var
 begin
   if FError then
     ResetCalculator;
-  Digit := (Sender as TButton).Caption;
+  Digit := (Sender as TPanel).Caption;
   if FStartNewEntry or (edtDisplay.Text = '0') then
   begin
     edtDisplay.Text := Digit;
@@ -139,7 +139,7 @@ var
   RightValue, R: Double;
 begin
   if FError then Exit;
-  Op := (Sender as TButton).Hint[1];
+  Op := (Sender as TPanel).Hint[1];
   if (FPendingOperator <> #0) and not FStartNewEntry then
   begin
     RightValue := DisplayValue;
@@ -231,7 +231,7 @@ var
 begin
   if FError then Exit;
   V := DisplayValue;
-  Kind := (Sender as TButton).Hint;
+  Kind := (Sender as TPanel).Hint;
   if Kind = 'sign' then
     V := -V
   else if Kind = 'percent' then

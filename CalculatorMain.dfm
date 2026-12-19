@@ -41,14 +41,13 @@ object CalculatorForm: TCalculatorForm
       Text = '0'
     end
   end
-  object btnPercent: TButton
+  object btnPercent: TPanel
     Left = 10
     Top = 108
     Width = 70
     Height = 46
     Caption = '%'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = 'percent'
     OnClick = UnaryClick
@@ -56,288 +55,264 @@ object CalculatorForm: TCalculatorForm
     ShowHint = False
     TabOrder = 1
   end
-  object btnCE: TButton
+  object btnCE: TPanel
     Left = 88
     Top = 108
     Width = 70
     Height = 46
     Caption = 'CE'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = ClearEntryClick
     TabOrder = 2
   end
-  object btnClear: TButton
+  object btnClear: TPanel
     Left = 166
     Top = 108
     Width = 70
     Height = 46
     Caption = 'C'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = ClearClick
     TabOrder = 3
   end
-  object btnBackspace: TButton
+  object btnBackspace: TPanel
     Left = 244
     Top = 108
     Width = 66
     Height = 46
     Caption = 'BS'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = BackspaceClick
     TabOrder = 4
   end
-  object btnReciprocal: TButton
+  object btnReciprocal: TPanel
     Left = 10
     Top = 162
     Width = 70
     Height = 46
     Caption = '1/x'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = 'reciprocal'
     OnClick = UnaryClick
     TabOrder = 5
   end
-  object btnSquare: TButton
+  object btnSquare: TPanel
     Left = 88
     Top = 162
     Width = 70
     Height = 46
     Caption = 'x^2'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = 'square'
     OnClick = UnaryClick
     TabOrder = 6
   end
-  object btnSqrt: TButton
+  object btnSqrt: TPanel
     Left = 166
     Top = 162
     Width = 70
     Height = 46
     Caption = 'sqrt'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = 'sqrt'
     OnClick = UnaryClick
     TabOrder = 7
   end
-  object btnDivide: TButton
+  object btnDivide: TPanel
     Left = 244
     Top = 162
     Width = 66
     Height = 46
     Caption = '/'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = '/'
     OnClick = OperatorClick
     TabOrder = 8
   end
-  object btn7: TButton
+  object btn7: TPanel
     Left = 10
     Top = 216
     Width = 70
     Height = 46
     Caption = '7'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 9
   end
-  object btn8: TButton
+  object btn8: TPanel
     Left = 88
     Top = 216
     Width = 70
     Height = 46
     Caption = '8'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 10
   end
-  object btn9: TButton
+  object btn9: TPanel
     Left = 166
     Top = 216
     Width = 70
     Height = 46
     Caption = '9'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 11
   end
-  object btnMultiply: TButton
+  object btnMultiply: TPanel
     Left = 244
     Top = 216
     Width = 66
     Height = 46
     Caption = '*'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = '*'
     OnClick = OperatorClick
     TabOrder = 12
   end
-  object btn4: TButton
+  object btn4: TPanel
     Left = 10
     Top = 270
     Width = 70
     Height = 46
     Caption = '4'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 13
   end
-  object btn5: TButton
+  object btn5: TPanel
     Left = 88
     Top = 270
     Width = 70
     Height = 46
     Caption = '5'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 14
   end
-  object btn6: TButton
+  object btn6: TPanel
     Left = 166
     Top = 270
     Width = 70
     Height = 46
     Caption = '6'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 15
   end
-  object btnSubtract: TButton
+  object btnSubtract: TPanel
     Left = 244
     Top = 270
     Width = 66
     Height = 46
     Caption = '-'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = '-'
     OnClick = OperatorClick
     TabOrder = 16
   end
-  object btn1: TButton
+  object btn1: TPanel
     Left = 10
     Top = 324
     Width = 70
     Height = 46
     Caption = '1'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 17
   end
-  object btn2: TButton
+  object btn2: TPanel
     Left = 88
     Top = 324
     Width = 70
     Height = 46
     Caption = '2'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 18
   end
-  object btn3: TButton
+  object btn3: TPanel
     Left = 166
     Top = 324
     Width = 70
     Height = 46
     Caption = '3'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 19
   end
-  object btnAdd: TButton
+  object btnAdd: TPanel
     Left = 244
     Top = 324
     Width = 66
     Height = 46
     Caption = '+'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = '+'
     OnClick = OperatorClick
     TabOrder = 20
   end
-  object btnSign: TButton
+  object btnSign: TPanel
     Left = 10
     Top = 378
     Width = 70
     Height = 42
     Caption = '+/-'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     Hint = 'sign'
     OnClick = UnaryClick
     TabOrder = 21
   end
-  object btn0: TButton
+  object btn0: TPanel
     Left = 88
     Top = 378
     Width = 70
     Height = 42
     Caption = '0'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DigitClick
     TabOrder = 22
   end
-  object btnDecimal: TButton
+  object btnDecimal: TPanel
     Left = 166
     Top = 378
     Width = 70
     Height = 42
     Caption = '.'
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
     OnClick = DecimalClick
     TabOrder = 23
   end
-  object btnEquals: TButton
+  object btnEquals: TPanel
     Left = 244
     Top = 378
     Width = 66
     Height = 42
     Caption = '='
     Font.Color = clWhite
-    StyleElements = [seFont]
     Color = $00303030
-    Default = True
     OnClick = EqualsClick
     TabOrder = 24
   end
