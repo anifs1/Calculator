@@ -509,7 +509,8 @@ begin
   if FError then ResetCalculator;
   if FResultShown then
   begin
-    if not (S in ['+', '-', '*', '/', '^', ')']) then
+    if not ((S = '+') or (S = '-') or (S = '*') or (S = '/') or
+      (S = '^') or (S = ')')) then
       edtDisplay.Text := '';
     FResultShown := False;
   end;
