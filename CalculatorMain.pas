@@ -510,7 +510,8 @@ begin
   if FResultShown then
   begin
     if not ((S = '+') or (S = '-') or (S = '*') or (S = '/') or
-      (S = '^') or (S = ')')) then
+      (S = '^') or (S = ')') or (Copy(S, 1, 1) = '^') or
+      (S = '/100')) then
       edtDisplay.Text := '';
     FResultShown := False;
   end;
@@ -587,19 +588,22 @@ end;
 
 procedure TCalculatorForm.UnaryClick(Sender: TObject);
 var
-  Kind: string;
+  Kind, S: string;
 begin
+  if FError then ResetCalculator;
   Kind := (Sender as TPanel).Hint;
+  S := edtDisplay.Text;
   if Kind = 'sign' then
-    AppendText('-')
+    edtDisplay.Text := '-(' + S + ')'
   else if Kind = 'percent' then
-    AppendText('/100')
+    edtDisplay.Text := '(' + S + ')/100'
   else if Kind = 'reciprocal' then
-    AppendText('^(-1)')
+    edtDisplay.Text := '1/(' + S + ')'
   else if Kind = 'square' then
-    AppendText('^2')
+    edtDisplay.Text := '(' + S + ')^2'
   else if Kind = 'sqrt' then
-    AppendText('sqrt(');
+    edtDisplay.Text := 'sqrt(' + S + ')';
+  FResultShown := False;
 end;
 
 procedure TCalculatorForm.ScienceClick(Sender: TObject);
