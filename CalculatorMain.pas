@@ -205,6 +205,8 @@ begin
 end;
 
 procedure TCalculatorForm.BackspaceClick(Sender: TObject);
+var
+  S: string;
 begin
   if FError then
   begin
@@ -212,10 +214,14 @@ begin
     Exit;
   end;
   if FStartNewEntry then Exit;
-  if Length(edtDisplay.Text) <= 1 then
+  S := edtDisplay.Text;
+  if Length(S) <= 1 then
     edtDisplay.Text := '0'
   else
-    Delete(edtDisplay.Text, Length(edtDisplay.Text), 1);
+  begin
+    Delete(S, Length(S), 1);
+    edtDisplay.Text := S;
+  end;
 end;
 
 procedure TCalculatorForm.UnaryClick(Sender: TObject);
