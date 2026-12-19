@@ -1,7 +1,7 @@
 object CalculatorForm: TCalculatorForm
   Left = 0
   Top = 0
-  Caption = 'ماشین حساب'
+  Caption = 'Calculator'
   ClientHeight = 430
   ClientWidth = 320
   Color = clBtnFace
@@ -254,7 +254,7 @@ object CalculatorForm: TCalculatorForm
     Top = 378
     Width = 70
     Height = 42
-    Caption = ','
+    Caption = '.'
     OnClick = DecimalClick
     TabOrder = 23
   end
