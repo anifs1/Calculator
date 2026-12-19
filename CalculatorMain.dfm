@@ -23,20 +23,13 @@ object CalculatorForm: TCalculatorForm
     BevelOuter = bvNone
     Color = clBlack
     TabOrder = 0
-    object edtDisplay: TEdit
+    object edtDisplay: TSevenSegmentDisplay
       Left = 12
       Top = 20
       Width = 296
       Height = 62
-      Alignment = taRightJustify
-      Color = $00202020
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWhite
-      Font.Height = -32
-      Font.Name = 'Segoe UI'
-      Font.Style = []
-      ParentFont = False
-      ReadOnly = True
+      Color = $00C9D9C7
+      ParentColor = False
       TabOrder = 0
       Text = '0'
     end
