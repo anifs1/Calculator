@@ -81,7 +81,7 @@ var
   S: string;
 begin
   S := edtDisplay.Text;
-  if not TryStrToFloat(S, Result) then
+  if not TryStrToFloat(S, Result, TFormatSettings.Invariant) then
     Result := 0;
 end;
 
@@ -89,10 +89,10 @@ procedure TCalculatorForm.ShowValue(const AValue: Double);
 begin
   if IsNan(AValue) or IsInfinite(AValue) then
   begin
-    SetError('خطای محاسباتی');
+    SetError('Calculation error');
     Exit;
   end;
-  edtDisplay.Text := FloatToStr(AValue);
+  edtDisplay.Text := FloatToStr(AValue, TFormatSettings.Invariant);
   FStartNewEntry := True;
 end;
 
@@ -126,11 +126,11 @@ begin
     ResetCalculator;
   if FStartNewEntry then
   begin
-    edtDisplay.Text := '0' + FormatSettings.DecimalSeparator;
+    edtDisplay.Text := '0.';
     FStartNewEntry := False;
   end
-  else if Pos(FormatSettings.DecimalSeparator, edtDisplay.Text) = 0 then
-    edtDisplay.Text := edtDisplay.Text + FormatSettings.DecimalSeparator;
+  else if Pos('.', edtDisplay.Text) = 0 then
+    edtDisplay.Text := edtDisplay.Text + '.';
 end;
 
 procedure TCalculatorForm.OperatorClick(Sender: TObject);
@@ -151,7 +151,7 @@ begin
         begin
           if RightValue = 0 then
           begin
-            SetError('تقسیم بر صفر');
+            SetError('Cannot divide by zero');
             Exit;
           end;
           R := FAccumulator / RightValue;
@@ -251,7 +251,7 @@ begin
   begin
     if V < 0 then
     begin
-      SetError('ورودی نامعتبر');
+      SetError('Invalid input');
       Exit;
     end;
     V := Sqrt(V);
