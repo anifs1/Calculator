@@ -1,0 +1,47 @@
+name: Delphi CI
+
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Delphi project files
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate project, form and event handlers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pas = Get-Content 'CalculatorMain.pas' -Raw
+          $dfm = Get-Content 'CalculatorMain.dfm' -Raw
+          $dpr = Get-Content 'Calculator.dpr' -Raw
+
+          if ($dpr -notmatch 'CalculatorMain') {
+            throw 'Calculator.dpr does not reference CalculatorMain.'
+          }
+          if ($pas -notmatch 'TSevenSegmentDisplay = class\(TCustomControl\)') {
+            throw 'Seven-segment display component declaration is missing.'
+          }
+          if ($dfm -notmatch 'object edtDisplay: TSevenSegmentDisplay') {
+            throw 'DFM does not use the seven-segment display component.'
+          }
+
+          $events = [regex]::Matches($dfm, '(?m)^\s+OnClick = ([A-Za-z0-9_]+)\s*$') |
+            ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+          foreach ($event in $events) {
+            if ($pas -notmatch ("procedure\s+TCalculatorForm\." + [regex]::Escape($event) + '\s*\(')) {
+              throw "Event handler '$event' is referenced by the DFM but not implemented."
+            }
+          }
+
+          Write-Host "Validated $($events.Count) click handlers and the seven-segment display."
