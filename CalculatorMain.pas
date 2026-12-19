@@ -8,9 +8,26 @@ uses
   Vcl.StdCtrls, Vcl.ExtCtrls;
 
 type
+  TSevenSegmentDisplay = class(TCustomControl)
+  private
+    FText: string;
+    procedure SetText(const Value: string);
+    procedure DrawDigit(X, Y, W, H: Integer; Ch: Char);
+  protected
+    procedure Paint; override;
+  public
+    constructor Create(AOwner: TComponent); override;
+  published
+    property Text: string read FText write SetText;
+    property Color;
+    property ParentColor;
+    property Align;
+    property TabOrder;
+  end;
+
   TCalculatorForm = class(TForm)
     pnlDisplay: TPanel;
-    edtDisplay: TEdit;
+    edtDisplay: TSevenSegmentDisplay;
     btnPercent: TPanel;
     btnCE: TPanel;
     btnClear: TPanel;
@@ -61,6 +78,112 @@ var
 implementation
 
 {$R *.dfm}
+
+constructor TSevenSegmentDisplay.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  ControlStyle := ControlStyle + [csOpaque];
+  Color := $00C9D9C7;
+  Width := 296;
+  Height := 62;
+  FText := '0';
+end;
+
+procedure TSevenSegmentDisplay.SetText(const Value: string);
+begin
+  if FText <> Value then
+  begin
+    FText := Value;
+    Invalidate;
+  end;
+end;
+
+procedure TSevenSegmentDisplay.DrawDigit(X, Y, W, H: Integer; Ch: Char);
+const
+  Masks: array[0..9] of Byte = (
+    $3F, $06, $5B, $4F, $66, $6D, $7D, $07, $7F, $6F
+  );
+var
+  T, G, HalfH: Integer;
+  Mask: Byte;
+  Seg: Integer;
+  R: TRect;
+  Active: Boolean;
+begin
+  T := Max(2, W div 8);
+  G := Max(1, T div 2);
+  HalfH := H div 2;
+  Mask := 0;
+  if (Ch >= '0') and (Ch <= '9') then
+    Mask := Masks[Ord(Ch) - Ord('0')]
+  else if Ch = '-' then
+    Mask := $40
+  else
+  begin
+    Canvas.Font.Name := 'Segoe UI';
+    Canvas.Font.Size := Max(8, H div 3);
+    Canvas.Font.Color := $00203325;
+    Canvas.Brush.Style := bsClear;
+    Canvas.TextOut(X + 2, Y + H div 3, Ch);
+    Canvas.Brush.Style := bsSolid;
+    Exit;
+  end;
+
+  for Seg := 0 to 6 do
+  begin
+    Active := (Mask and (1 shl Seg)) <> 0;
+    if Active then
+      Canvas.Brush.Color := $00203325
+    else
+      Canvas.Brush.Color := $00B8C8B6;
+
+    case Seg of
+      0: R := Rect(X + T, Y, X + W - T, Y + T);
+      1: R := Rect(X + W - T, Y + G, X + W, Y + HalfH - G);
+      2: R := Rect(X + W - T, Y + HalfH + G, X + W, Y + H - G);
+      3: R := Rect(X + T, Y + H - T, X + W - T, Y + H);
+      4: R := Rect(X, Y + HalfH + G, X + T, Y + H - G);
+      5: R := Rect(X, Y + G, X + T, Y + HalfH - G);
+      6: R := Rect(X + T, Y + HalfH - T div 2, X + W - T, Y + HalfH + (T + 1) div 2);
+    end;
+    Canvas.FillRect(R);
+  end;
+end;
+
+procedure TSevenSegmentDisplay.Paint;
+var
+  I, X, Y, H, W, CellW, DotWidth: Integer;
+  S: string;
+begin
+  Canvas.Brush.Color := Color;
+  Canvas.FillRect(ClientRect);
+  S := FText;
+  if S = '' then Exit;
+
+  H := ClientHeight - 14;
+  Y := 7;
+  CellW := ClientWidth div Max(Length(S), 1);
+  W := Min(28, Max(10, CellW - 8));
+  DotWidth := Max(4, W div 5);
+  X := ClientWidth - 8;
+
+  for I := Length(S) downto 1 do
+  begin
+    if S[I] = '.' then
+    begin
+      Canvas.Brush.Color := $00203325;
+      Canvas.Ellipse(X - DotWidth, ClientHeight - 12,
+        X, ClientHeight - 12 + DotWidth);
+      Dec(X, DotWidth + 2);
+    end
+    else
+    begin
+      Dec(X, W);
+      DrawDigit(X, Y, W, H, S[I]);
+      Dec(X, 5);
+    end;
+  end;
+end;
 
 procedure TCalculatorForm.FormCreate(Sender: TObject);
 begin
