@@ -85,6 +85,7 @@ type
   private
     FDegrees: Boolean;
     FError: Boolean;
+    FResultShown: Boolean;
     procedure AddScienceButton(const ACaption, AToken: string;
       ALeft, ATop: Integer);
     procedure AppendText(const S: string);
@@ -479,12 +480,14 @@ procedure TCalculatorForm.ResetCalculator;
 begin
   FError := False;
   edtDisplay.Text := '0';
+  FResultShown := False;
 end;
 
 procedure TCalculatorForm.SetError(const AMessage: string);
 begin
-  edtDisplay.Text := 'Error';
+  edtDisplay.Text := Copy(AMessage, 1, 14);
   FError := True;
+  FResultShown := False;
   MessageBeep(MB_ICONWARNING);
 end;
 
@@ -498,11 +501,18 @@ begin
   edtDisplay.Text := FloatToStrF(AValue, ffGeneral, 15, 0,
     TFormatSettings.Invariant);
   FError := False;
+  FResultShown := True;
 end;
 
 procedure TCalculatorForm.AppendText(const S: string);
 begin
   if FError then ResetCalculator;
+  if FResultShown then
+  begin
+    if not (S in ['+', '-', '*', '/', '^', ')']) then
+      edtDisplay.Text := '';
+    FResultShown := False;
+  end;
   if edtDisplay.Text = '0' then edtDisplay.Text := '';
   edtDisplay.Text := edtDisplay.Text + S;
 end;
