@@ -418,7 +418,7 @@ procedure TCalculatorForm.FormCreate(Sender: TObject);
 begin
   FDegrees := True;
   ClientWidth := 520;
-  ClientHeight := 610;
+  ClientHeight := 690;
   Caption := 'Engineering Calculator';
   pnlDisplay.Width := 520;
   edtDisplay.Width := 496;
@@ -469,6 +469,10 @@ begin
   AddScienceButton('in → mm', 'unit:in-mm', 425, 492);
   AddScienceButton('°C → °F', 'unit:c-f', 330, 540);
   AddScienceButton('°F → °C', 'unit:f-c', 425, 540);
+  AddScienceButton('kg → lb', 'unit:kg-lb', 330, 588);
+  AddScienceButton('lb → kg', 'unit:lb-kg', 425, 588);
+  AddScienceButton('km/h → mph', 'unit:kmh-mph', 330, 636);
+  AddScienceButton('mph → km/h', 'unit:mph-kmh', 425, 636);
 end;
 
 procedure TCalculatorForm.ResetCalculator;
@@ -622,6 +626,10 @@ begin
       else if Kind = 'in-mm' then R := V * 25.4
       else if Kind = 'c-f' then R := V * 9 / 5 + 32
       else if Kind = 'f-c' then R := (V - 32) * 5 / 9
+      else if Kind = 'kg-lb' then R := V * 2.20462262185
+      else if Kind = 'lb-kg' then R := V / 2.20462262185
+      else if Kind = 'kmh-mph' then R := V / 1.609344
+      else if Kind = 'mph-kmh' then R := V * 1.609344
       else R := V;
       ShowValue(R);
     except
@@ -631,5 +639,11 @@ begin
     Parser.Free;
   end;
 end;
+
+initialization
+  RegisterClass(TSevenSegmentDisplay);
+
+finalization
+  UnRegisterClass(TSevenSegmentDisplay);
 
 end.
