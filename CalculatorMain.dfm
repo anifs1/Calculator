@@ -75,7 +75,7 @@ object CalculatorForm: TCalculatorForm
     Top = 108
     Width = 66
     Height = 46
-    Caption = '⌫'
+    Caption = 'BS'
     OnClick = BackspaceClick
     TabOrder = 4
   end
@@ -94,7 +94,7 @@ object CalculatorForm: TCalculatorForm
     Top = 162
     Width = 70
     Height = 46
-    Caption = 'x²'
+    Caption = 'x^2'
     Hint = 'square'
     OnClick = UnaryClick
     TabOrder = 6
@@ -104,7 +104,7 @@ object CalculatorForm: TCalculatorForm
     Top = 162
     Width = 70
     Height = 46
-    Caption = '√x'
+    Caption = 'sqrt'
     Hint = 'sqrt'
     OnClick = UnaryClick
     TabOrder = 7
@@ -114,7 +114,7 @@ object CalculatorForm: TCalculatorForm
     Top = 162
     Width = 66
     Height = 46
-    Caption = '÷'
+    Caption = '/'
     Hint = '/'
     OnClick = OperatorClick
     TabOrder = 8
@@ -151,7 +151,7 @@ object CalculatorForm: TCalculatorForm
     Top = 216
     Width = 66
     Height = 46
-    Caption = '×'
+    Caption = '*'
     Hint = '*'
     OnClick = OperatorClick
     TabOrder = 12
@@ -188,7 +188,7 @@ object CalculatorForm: TCalculatorForm
     Top = 270
     Width = 66
     Height = 46
-    Caption = '−'
+    Caption = '-'
     Hint = '-'
     OnClick = OperatorClick
     TabOrder = 16
@@ -235,7 +235,7 @@ object CalculatorForm: TCalculatorForm
     Top = 378
     Width = 70
     Height = 42
-    Caption = '±'
+    Caption = '+/-'
     Hint = 'sign'
     OnClick = UnaryClick
     TabOrder = 21
